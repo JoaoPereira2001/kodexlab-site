@@ -1,7 +1,7 @@
 /* =====================================================================
    KodexLab — interações para celular
-   Cria o menu, o botão flutuante do WhatsApp, os pontinhos do carrossel
-   e o efeito de surgir ao rolar. No computador esses elementos ficam
+   Cria o menu, o botão flutuante do WhatsApp e o efeito de surgir
+   ao rolar. No computador esses elementos ficam
    escondidos pelo mobile.css, então nada muda por lá.
    ===================================================================== */
 (function () {
@@ -48,7 +48,7 @@
         (isCurrent ? ' aria-current="page"' : '') + '>' + p.label + ARROW + '</a>';
     }).join('');
     if (whatsappUrl) {
-      html += '<a class="btn btn-primary btn-lg" href="' + whatsappUrl + '" target="_blank" rel="noopener noreferrer">Iniciar Projeto ' + ARROW + '</a>';
+      html += '<a class="btn btn-primary btn-lg" href="' + whatsappUrl + '" target="_blank" rel="noopener noreferrer">&gt; iniciar projeto</a>';
     }
     html += '<div class="m-social"><a href="' + INSTAGRAM_URL + '" target="_blank" rel="noopener noreferrer">' + INSTAGRAM_ICON + '@kodexlab_</a></div>';
     panel.innerHTML = html;
@@ -90,65 +90,9 @@
     document.body.appendChild(fab);
   }
 
-  /* ---------- 3. Carrossel do dashboard (pontinhos + dica "deslize") ---------- */
-  var grid = document.querySelector('.dash-grid');
-  if (grid) {
-    var cards = Array.prototype.slice.call(grid.children);
-    var head = document.querySelector('.dash-head');
-    if (head) {
-      var hint = document.createElement('span');
-      hint.className = 'swipe-hint';
-      hint.setAttribute('aria-hidden', 'true');
-      hint.innerHTML = 'Deslize ' + ARROW;
-      head.appendChild(hint);
-    }
-
-    var dots = document.createElement('div');
-    dots.className = 'dash-dots';
-    cards.forEach(function (card, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Ver indicador ' + (i + 1) + ' de ' + cards.length);
-      b.addEventListener('click', function () { scrollToCard(i); });
-      dots.appendChild(b);
-    });
-    grid.insertAdjacentElement('afterend', dots);
-
-    var scrollToCard = function (i) {
-      var gridRect = grid.getBoundingClientRect();
-      var cardRect = cards[i].getBoundingClientRect();
-      grid.scrollTo({
-        left: grid.scrollLeft + (cardRect.left - gridRect.left) - (grid.clientWidth - cardRect.width) / 2,
-        behavior: reduceMotion ? 'auto' : 'smooth'
-      });
-    };
-
-    var updateDots = function () {
-      var gridRect = grid.getBoundingClientRect();
-      var center = gridRect.left + gridRect.width / 2;
-      var best = 0, bestDist = Infinity;
-      cards.forEach(function (card, i) {
-        var r = card.getBoundingClientRect();
-        var d = Math.abs(r.left + r.width / 2 - center);
-        if (d < bestDist) { bestDist = d; best = i; }
-      });
-      Array.prototype.forEach.call(dots.children, function (b, i) {
-        b.classList.toggle('is-active', i === best);
-      });
-    };
-
-    var ticking = false;
-    grid.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () { updateDots(); ticking = false; });
-    }, { passive: true });
-    updateDots();
-  }
-
-  /* ---------- 4. Conteúdo surgindo ao rolar (só no celular) ---------- */
+  /* ---------- 3. Conteúdo surgindo ao rolar (só no celular) ---------- */
   if (MOBILE.matches && !reduceMotion && 'IntersectionObserver' in window) {
-    var items = document.querySelectorAll('.block, .value, .term, .channel, .cta');
+    var items = document.querySelectorAll('.reason, .feature, .project, .block, .value, .term, .channel, .cta');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {

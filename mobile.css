@@ -1,27 +1,25 @@
 /* =====================================================================
    KodexLab — melhorias para celular
    Tudo que muda o visual fica dentro do @media (max-width: 760px),
-   então a versão para computador continua exatamente igual.
+   então a versão para computador continua igual.
    ===================================================================== */
 
 /* Elementos criados pelo mobile.js: escondidos no computador */
-.menu-toggle, .mobile-menu, .menu-backdrop, .wa-fab, .dash-dots, .swipe-hint { display: none; }
+.menu-toggle, .mobile-menu, .menu-backdrop, .wa-fab { display: none; }
 
 @media (max-width: 760px) {
-  html { scroll-padding-top: 76px; }
+  html { scroll-padding-top: 72px; }
   a, button { -webkit-tap-highlight-color: transparent; }
   .btn:active { transform: scale(.97); }
 
   /* ---------- Cabeçalho fixo e compacto ---------- */
   .header {
     position: sticky; top: 0; z-index: 50;
-    background: rgba(8, 11, 18, .82);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    background: rgba(14, 14, 12, .9);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   }
   .header .container { flex-wrap: nowrap; padding-block: 12px; gap: 12px; }
-  .logo { gap: 10px; }
-  .logo svg { width: 32px; height: 32px; }
-  .logo span { font-size: 22px; }
+  .logo { font-size: 18px; }
   .header .container > .nav,
   .header .container > .btn { display: none; }
 
@@ -29,9 +27,9 @@
   .menu-toggle {
     display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
     width: 44px; height: 44px; padding: 0 12px; flex: none;
-    background: #0e1420; border: 1px solid #263044; border-radius: 10px; cursor: pointer;
+    background: transparent; border: 1px solid #2a2924; cursor: pointer;
   }
-  .menu-toggle span { display: block; height: 2px; border-radius: 2px; background: #fff; transition: transform .3s ease, opacity .2s ease; }
+  .menu-toggle span { display: block; height: 2px; background: #ecebe4; transition: transform .3s ease, opacity .2s ease; }
   .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -40,23 +38,23 @@
   .mobile-menu {
     display: block; position: absolute; left: 0; right: 0; top: 100%;
     padding: 4px 20px 24px;
-    background: #0b1019; border-bottom: 1px solid #1a2130;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, .5);
+    background: #0e0e0c; border-bottom: 1px solid #2a2924;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, .6);
     opacity: 0; visibility: hidden; transform: translateY(-10px);
     transition: opacity .25s ease, transform .25s ease, visibility .25s;
   }
   .mobile-menu.open { opacity: 1; visibility: visible; transform: none; }
   .m-link {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 2px; border-bottom: 1px solid #1a2130;
-    font-size: 20px; font-weight: 600; color: #e8ecf2;
+    padding: 16px 2px; border-bottom: 1px solid #2a2924;
+    font-family: "Instrument Serif", Georgia, serif; font-size: 30px; line-height: 1.1; color: #ecebe4;
   }
-  .m-link svg { width: 18px; height: 18px; color: #4b5a72; }
-  .m-link.is-current { color: #22d3ee; }
-  .m-link.is-current svg { color: #22d3ee; }
+  .m-link svg { width: 18px; height: 18px; color: #9b998f; }
+  .m-link.is-current { color: #c6f36b; }
+  .m-link.is-current svg { color: #c6f36b; }
   .mobile-menu .btn { width: 100%; justify-content: center; margin-top: 22px; }
   .m-social { display: flex; justify-content: center; margin-top: 16px; }
-  .m-social a { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #9aa5b5; }
+  .m-social a { display: inline-flex; align-items: center; gap: 8px; font-family: "JetBrains Mono", monospace; font-size: 14px; color: #9b998f; }
   .m-social svg { width: 18px; height: 18px; }
   .mobile-menu.open .m-link,
   .mobile-menu.open .btn,
@@ -69,7 +67,7 @@
 
   .menu-backdrop {
     display: block; position: fixed; inset: 0; z-index: 40;
-    background: rgba(0, 0, 0, .55);
+    background: rgba(0, 0, 0, .6);
     opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
   }
   .menu-backdrop.open { opacity: 1; visibility: visible; }
@@ -79,57 +77,22 @@
   .wa-fab {
     display: flex; align-items: center; justify-content: center;
     position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 45;
-    width: 58px; height: 58px; border-radius: 50%;
-    background: #25d366; color: #fff;
-    box-shadow: 0 12px 30px rgba(37, 211, 102, .35), 0 4px 12px rgba(0, 0, 0, .4);
-    animation: fabIn .5s cubic-bezier(.2, .9, .3, 1.3) .8s both;
+    width: 56px; height: 56px;
+    background: #c6f36b; color: #0e0e0c;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+    animation: fabIn .45s cubic-bezier(.2, .9, .3, 1.2) .8s both;
     transition: opacity .2s, transform .2s;
   }
-  .wa-fab svg { width: 30px; height: 30px; position: relative; }
-  .wa-fab::before {
-    content: ""; position: absolute; inset: 0; border-radius: 50%;
-    background: #25d366; animation: fabRing 2.4s ease-out 1.6s infinite;
-  }
+  .wa-fab svg { width: 28px; height: 28px; }
   .wa-fab:active { transform: scale(.92); }
   html.menu-open .wa-fab { opacity: 0; pointer-events: none; }
   .footer .container { padding-bottom: 96px; }
 
-  /* ---------- Início: textos e botões ---------- */
-  .hero { gap: 36px; }
-  .hero-text { gap: 22px; }
-  .hero .badge { font-size: 11px; letter-spacing: .06em; padding: 7px 14px; }
-  .actions { flex-direction: column; gap: 12px; }
-  .actions .btn { width: 100%; justify-content: center; }
-
-  /* ---------- Dashboard em carrossel (deslizar para o lado) ---------- */
-  .dash-head { padding: 16px 18px; font-size: 11px; }
-  .swipe-hint {
-    display: inline-flex; align-items: center; gap: 4px; flex: none;
-    font-size: 11px; letter-spacing: .04em; color: #22b8f0;
-    animation: nudge 1.8s ease-in-out infinite;
-  }
-  .swipe-hint svg { width: 14px; height: 14px; }
-  .dash-grid {
-    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory; scrollbar-width: none;
-    padding: 16px; gap: 12px;
-  }
-  .dash-grid::-webkit-scrollbar { display: none; }
-  .dash-grid > .card,
-  .dash-grid > .card.full { flex: 0 0 86%; scroll-snap-align: center; }
-  .organic { flex-direction: column; align-items: stretch; }
-  .mini { align-items: flex-start; }
-  .mini svg { width: 100%; }
-  .dash-dots { display: flex; justify-content: center; gap: 4px; padding: 0 0 14px; }
-  .dash-dots button {
-    width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .dash-dots button::before {
-    content: ""; display: block; width: 8px; height: 8px; border-radius: 999px;
-    background: #2a3446; transition: width .3s ease, background .3s ease;
-  }
-  .dash-dots button.is-active::before { width: 22px; background: #22d3ee; }
+  /* ---------- Botões ocupam a largura toda ---------- */
+  .actions { flex-direction: column; align-items: stretch; gap: 18px; }
+  .actions .btn { justify-content: center; }
+  .actions .link-u { text-align: center; }
+  .cta .btn { width: 100%; justify-content: center; }
 
   /* ---------- Projetos: filtros deslizam para o lado ---------- */
   .filters {
@@ -139,30 +102,15 @@
   .filters::-webkit-scrollbar { display: none; }
   .filter { flex: none; }
 
-  /* ---------- Chamada final ---------- */
-  .cta { padding: 28px 22px; gap: 22px; }
-  .cta .btn { width: 100%; justify-content: center; }
-
-  /* ---------- Sobre ---------- */
-  .page-hero p { font-size: 17px; }
-  .value { padding: 22px; }
-
-  /* ---------- Rodapé ---------- */
-  .stack { gap: 8px; }
-  .stack span { font-size: 13px; padding: 6px 11px; }
-
   /* ---------- Conteúdo surgindo ao rolar a página ---------- */
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
 }
 
 @keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes fabIn  { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
-@keyframes fabRing { 0% { transform: scale(1); opacity: .5; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
-@keyframes nudge  { 0%, 100% { transform: none; } 50% { transform: translateX(4px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .wa-fab, .wa-fab::before, .swipe-hint,
-  .mobile-menu.open .m-link, .mobile-menu.open .btn, .mobile-menu.open .m-social { animation: none !important; }
+  .wa-fab, .mobile-menu.open .m-link, .mobile-menu.open .btn, .mobile-menu.open .m-social { animation: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

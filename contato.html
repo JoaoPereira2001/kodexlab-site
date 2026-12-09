@@ -7,172 +7,55 @@
   <meta name="description" content="Fale com a KodexLab pelo WhatsApp ou Instagram e tire o seu projeto do papel.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
   <style>
-    /* ---------- Base (mesmas variáveis do index.html) ---------- */
-    :root {
-      --bg: #080b12;
-      --bg-glow: #0f1a2e;
-      --card: #131b29;
-      --border: #1f2838;
-      --border-soft: #1a2130;
-      --card-border: #222c3d;
-      --text: #e8ecf2;
-      --white: #ffffff;
-      --muted: #9aa5b5;
-      --muted-2: #a6b0bf;
-      --blue: #2563eb;
-      --cyan: #22d3ee;
-      --green: #22c55e;
-      --whatsapp: #25d366;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background: radial-gradient(1200px 600px at 50% 0%, var(--bg-glow) 0%, var(--bg) 60%) fixed, var(--bg);
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-    }
-    main { flex: 1; }
-    a { color: #c9d1dc; text-decoration: none; transition: color .2s; }
-    a:hover { color: var(--white); }
-    svg { display: block; }
-    .container { max-width: 1280px; margin: 0 auto; padding-inline: 40px; width: 100%; }
-
-    /* ---------- Header ---------- */
-    .header { border-bottom: 1px solid var(--border-soft); }
-    .header .container {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 20px; padding-block: 20px;
-    }
-    .logo { display: flex; align-items: center; gap: 12px; color: var(--white); }
-    .logo svg { width: 38px; height: 38px; }
-    .logo span { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-    .nav { display: flex; flex-wrap: wrap; gap: 36px; font-size: 17px; }
-    .nav a[aria-current="page"] { color: var(--white); }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      font: inherit; font-weight: 600; border-radius: 10px; cursor: pointer;
-      transition: transform .15s, background .2s, border-color .2s;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn svg { width: 18px; height: 18px; }
-    .btn-primary { background: var(--blue); color: var(--white); border: 1px solid var(--blue); }
-    .btn-primary:hover { background: #1d4ed8; color: var(--white); }
-    .btn-sm { font-size: 16px; padding: 13px 22px; border-radius: 8px; }
-
-    /* ---------- Topo da página ---------- */
-    .page-hero { padding-block: 72px 48px; display: flex; flex-direction: column; gap: 22px; max-width: 760px; }
-    .back { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
-    .back svg { width: 16px; height: 16px; }
-    .badge {
-      align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
-      border: 1px solid #263044; background: #0e1420; border-radius: 999px;
-      padding: 8px 18px; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: #b8c2d1;
-    }
-    .badge svg { width: 16px; height: 16px; }
-    .page-hero h1 {
-      margin: 0; font-size: clamp(38px, 5vw, 58px); line-height: 1.06;
-      font-weight: 800; letter-spacing: -0.035em; color: var(--white);
-    }
-    .page-hero p { margin: 0; font-size: 19px; line-height: 1.6; color: var(--muted-2); }
-
     /* ---------- Canais de contato ---------- */
     .channels {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px; padding-bottom: 96px; max-width: 920px;
+      border-left: 1px solid var(--line); margin-block: 72px 96px;
     }
     .channel {
-      position: relative; overflow: hidden;
-      background: var(--card); border: 1px solid var(--card-border); border-radius: 20px;
-      padding: 32px; display: flex; flex-direction: column; gap: 14px; color: var(--text);
-      transition: transform .25s, border-color .25s, box-shadow .25s;
+      padding: 36px; display: flex; flex-direction: column; gap: 14px; color: var(--text);
+      border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      transition: background .25s;
     }
-    .channel::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
-      background: radial-gradient(420px 220px at 0% 0%, var(--glow), transparent 70%);
-    }
-    .channel:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,.4); color: var(--text); }
-    .channel > * { position: relative; }
-    .channel-whatsapp { --glow: rgba(37, 211, 102, .18); }
-    .channel-whatsapp:hover { border-color: rgba(37, 211, 102, .55); }
-    .channel-instagram { --glow: rgba(225, 48, 108, .2); }
-    .channel-instagram:hover { border-color: rgba(225, 48, 108, .55); }
-
+    .channel:hover { background: #151512; color: var(--text); }
     .channel-icon {
-      width: 64px; height: 64px; border-radius: 16px;
-      display: flex; align-items: center; justify-content: center; color: #fff;
+      width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line); color: var(--accent);
     }
-    .channel-icon svg { width: 34px; height: 34px; }
-    .channel-whatsapp .channel-icon { background: var(--whatsapp); }
-    .channel-instagram .channel-icon {
-      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
-    }
-    .channel h2 { margin: 6px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; color: var(--white); }
-    .channel p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
-    .channel-handle { font-size: 15px; font-weight: 600; color: var(--muted-2); }
-    .channel-cta {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px;
-      font-size: 15px; font-weight: 600; color: var(--white);
-    }
-    .channel-cta svg { width: 16px; height: 16px; transition: transform .2s; }
-    .channel:hover .channel-cta svg { transform: translate(2px, -2px); }
+    .channel-icon svg { width: 28px; height: 28px; }
+    .channel h2 { margin: 8px 0 0; font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.05; }
+    .channel p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+    .channel-handle { font-family: var(--mono); font-size: 15px; color: var(--text); }
+    .channel-cta { margin-top: auto; padding-top: 10px; }
+    .channel:hover .channel-cta { color: var(--accent); }
 
-    /* ---------- Footer ---------- */
-    .footer { border-top: 1px solid var(--border-soft); }
-    .footer .container {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 20px; padding-block: 28px;
-    }
-    .footer-label { font-size: 13px; font-weight: 500; letter-spacing: 0.12em; color: var(--muted); }
-    .stack { display: flex; flex-wrap: wrap; gap: 10px; }
-    .stack span { border: 1px solid #263044; border-radius: 8px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #c9d1dc; }
-
-    @media (prefers-reduced-motion: reduce) { .channel, .channel-cta svg { transition: none; } }
     @media (max-width: 760px) {
-      .channels { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .container { padding-inline: 20px; }
-      .nav { gap: 20px; font-size: 15px; }
-      .page-hero { padding-block: 48px 32px; }
+      .channels { grid-template-columns: 1fr; margin-block: 48px 64px; }
+      .channel + .channel { border-top: 0; }
       .channel { padding: 24px; }
-      .channels { padding-bottom: 64px; }
+      .channel h2 { font-size: 34px; }
     }
   </style>
   <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
-  <!-- ================= HEADER ================= -->
+  <!-- ================= CABEÇALHO ================= -->
   <header class="header">
     <div class="container">
-      <a href="index.html" class="logo" aria-label="KodexLab — início">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M11 6 V34 M30 6 L15 20 L30 34" fill="none" stroke="#2f7df6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M6 12 H11 M6 28 H11 M6 20 H11" stroke="#22b8f0" stroke-width="1.6"/>
-          <circle cx="6" cy="12" r="2.4" fill="#22b8f0"/>
-          <circle cx="6" cy="20" r="2.4" fill="#22b8f0"/>
-          <circle cx="6" cy="28" r="2.4" fill="#22b8f0"/>
-        </svg>
-        <span>KodexLab</span>
-      </a>
+      <a href="index.html" class="logo" aria-label="KodexLab — início">kodex<span class="us">_</span>lab<span class="cur" aria-hidden="true">▍</span></a>
 
       <nav class="nav" aria-label="Principal">
-        <a href="index.html">Início</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="contato.html" aria-current="page">Contato</a>
+        <a href="index.html">/início</a>
+        <a href="projetos.html">/projetos</a>
+        <a href="sobre.html">/sobre</a>
+        <a href="contato.html" aria-current="page">/contato</a>
       </nav>
 
-      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
-        Iniciar Projeto
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">&gt; iniciar projeto</a>
     </div>
   </header>
 
@@ -180,62 +63,45 @@
 
     <!-- ================= TOPO ================= -->
     <section class="page-hero">
-      <a href="index.html" class="back">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Voltar para o início
-      </a>
-      <div class="badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#2f7df6"/></svg>
-        CONTATO
-      </div>
-      <h1>Vamos conversar sobre o seu projeto</h1>
+      <a href="index.html" class="back">← cd ..</a>
+      <p class="comment">// contato</p>
+      <h1>Vamos conversar sobre o seu <em>projeto.</em></h1>
       <p>Escolha o canal que preferir. Nosso time responde rápido e ajuda você a dar o primeiro passo para ter um site próprio, rápido e feito para vender.</p>
     </section>
 
     <!-- ================= CANAIS ================= -->
     <section class="channels" aria-label="Canais de contato">
 
-      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="channel channel-whatsapp" target="_blank" rel="noopener noreferrer">
+      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="channel" target="_blank" rel="noopener noreferrer">
+        <span class="tag-mono">[01]</span>
         <div class="channel-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
         </div>
         <h2>WhatsApp</h2>
         <p>Fale direto com o nosso time e receba uma proposta sob medida para o seu negócio.</p>
         <span class="channel-handle">+55 (41) 99617-2269</span>
-        <span class="channel-cta">
-          Iniciar conversa
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <span class="channel-cta link-u">iniciar conversa ↗</span>
       </a>
 
-      <a href="https://www.instagram.com/kodexlab_/" class="channel channel-instagram" target="_blank" rel="noopener noreferrer">
+      <a href="https://www.instagram.com/kodexlab_/" class="channel" target="_blank" rel="noopener noreferrer">
+        <span class="tag-mono">[02]</span>
         <div class="channel-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
         </div>
         <h2>Instagram</h2>
         <p>Acompanhe nossos projetos, bastidores e dicas para fortalecer a presença digital da sua marca.</p>
         <span class="channel-handle">@kodexlab_</span>
-        <span class="channel-cta">
-          Seguir no Instagram
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <span class="channel-cta link-u">seguir no instagram ↗</span>
       </a>
 
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- ================= RODAPÉ ================= -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-label">TECNOLOGIAS DE ALTA PERFORMANCE</div>
-      <div class="stack">
-        <span>Next.js</span>
-        <span>React</span>
-        <span>Tailwind</span>
-        <span>Vercel</span>
-        <span>Node.js</span>
-        <span>TypeScript</span>
-      </div>
+      <span>© 2026 kodex_lab · <a href="https://www.instagram.com/kodexlab_/" target="_blank" rel="noopener noreferrer">@kodexlab_</a></span>
+      <span>stack: next.js / react / tailwind / typescript / node.js / vercel</span>
     </div>
   </footer>
 

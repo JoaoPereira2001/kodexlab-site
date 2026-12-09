@@ -7,201 +7,85 @@
   <meta name="description" content="Conheça os sites e projetos digitais desenvolvidos pela KodexLab.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
   <style>
-    /* ---------- Base (mesmas variáveis do index.html) ---------- */
-    :root {
-      --bg: #080b12;
-      --bg-glow: #0f1a2e;
-      --card: #131b29;
-      --border: #1f2838;
-      --border-soft: #1a2130;
-      --card-border: #222c3d;
-      --text: #e8ecf2;
-      --white: #ffffff;
-      --muted: #9aa5b5;
-      --muted-2: #a6b0bf;
-      --blue: #2563eb;
-      --cyan: #22d3ee;
-      --green: #22c55e;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background: radial-gradient(1200px 600px at 50% 0%, var(--bg-glow) 0%, var(--bg) 60%) fixed, var(--bg);
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: #c9d1dc; text-decoration: none; transition: color .2s; }
-    a:hover { color: var(--white); }
-    svg { display: block; }
-    .container { max-width: 1280px; margin: 0 auto; padding-inline: 40px; }
-
-    /* ---------- Header ---------- */
-    .header { border-bottom: 1px solid var(--border-soft); }
-    .header .container {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 20px; padding-block: 20px;
-    }
-    .logo { display: flex; align-items: center; gap: 12px; color: var(--white); }
-    .logo svg { width: 38px; height: 38px; }
-    .logo span { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-    .nav { display: flex; flex-wrap: wrap; gap: 36px; font-size: 17px; }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      font: inherit; font-weight: 600; border-radius: 10px; cursor: pointer;
-      transition: transform .15s, background .2s, border-color .2s;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn svg { width: 18px; height: 18px; }
-    .btn-primary { background: var(--blue); color: var(--white); border: 1px solid var(--blue); }
-    .btn-primary:hover { background: #1d4ed8; color: var(--white); }
-    .btn-ghost { background: transparent; color: var(--white); border: 1px solid #2d3748; }
-    .btn-ghost:hover { border-color: #4b5a72; }
-    .btn-sm { font-size: 16px; padding: 13px 22px; border-radius: 8px; }
-    .btn-lg { font-size: 17px; padding: 18px 30px; }
-
-    /* ---------- Topo da página ---------- */
-    .page-hero { padding-block: 72px 40px; display: flex; flex-direction: column; gap: 22px; max-width: 760px; }
-    .back { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
-    .back svg { width: 16px; height: 16px; }
-    .badge {
-      align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
-      border: 1px solid #263044; background: #0e1420; border-radius: 999px;
-      padding: 8px 18px; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: #b8c2d1;
-    }
-    .badge svg { width: 16px; height: 16px; }
-    .page-hero h1 {
-      margin: 0; font-size: clamp(38px, 5vw, 58px); line-height: 1.06;
-      font-weight: 800; letter-spacing: -0.035em; color: var(--white);
-    }
-    .page-hero p { margin: 0; font-size: 19px; line-height: 1.6; color: var(--muted-2); }
-
     /* ---------- Filtros ---------- */
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 32px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 32px; }
     .filter {
-      font: inherit; font-size: 15px; font-weight: 500; color: var(--muted-2);
-      background: #0e1420; border: 1px solid #263044; border-radius: 999px;
-      padding: 10px 18px; cursor: pointer; transition: all .2s;
+      font-family: var(--mono); font-size: 13px; color: var(--text-2);
+      background: transparent; border: 1px solid var(--line);
+      padding: 10px 16px; cursor: pointer; transition: all .2s;
     }
-    .filter:hover { color: var(--white); border-color: #3a4760; }
-    .filter[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--white); }
+    .filter:hover { color: var(--text); border-color: var(--muted); }
+    .filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
 
     /* ---------- Grade de projetos ---------- */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 24px; padding-bottom: 80px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px; padding-bottom: 72px; border-bottom: 1px solid var(--line);
     }
     .project {
-      background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column;
-      transition: transform .25s, border-color .25s, box-shadow .25s;
+      border: 1px solid var(--line); display: flex; flex-direction: column;
+      transition: background .25s, border-color .25s;
       animation: rise .5s ease both;
     }
-    .project:hover { transform: translateY(-4px); border-color: #34425c; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+    .project:hover { background: #151512; border-color: #3a3933; }
     .project[hidden] { display: none; }
-    .empty { margin: -56px 0 80px; padding: 40px; text-align: center; color: var(--muted); border: 1px dashed #263044; border-radius: 16px; }
 
-    /* Moldura de navegador para o print do site */
-    .shot { padding: 16px 16px 0; background: linear-gradient(180deg, #16233a, #131b29); }
-    .browser { border-radius: 10px 10px 0 0; overflow: hidden; border: 1px solid #2a3650; border-bottom: 0; background: #0c121d; }
-    .browser-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #111a29; border-bottom: 1px solid #222c3d; }
-    .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #2f3a4f; display: inline-block; }
-    .browser-bar span { margin-left: 10px; font-size: 11px; color: var(--muted); }
-    .browser img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-    /* Placeholder enquanto não há imagem */
+    /* Moldura de janela para o print do site */
+    .shot { border-bottom: 1px solid var(--line); background: var(--bg-3); }
+    .shot-bar {
+      display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px;
+      border-bottom: 1px solid var(--line); background: var(--bg-2);
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+    }
+    .shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
     .placeholder {
       aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 8px; color: #6b7a92; font-size: 13px; text-align: center; padding: 16px;
-      background:
-        linear-gradient(135deg, rgba(37,99,235,.12), rgba(34,211,238,.06)),
-        repeating-linear-gradient(0deg, transparent 0 23px, rgba(255,255,255,.03) 23px 24px),
-        repeating-linear-gradient(90deg, transparent 0 23px, rgba(255,255,255,.03) 23px 24px);
+      font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: center; padding: 16px;
     }
-    .placeholder svg { width: 28px; height: 28px; }
 
-    .project-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .tag {
-      align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .04em;
-      color: #9cc3ff; background: #12254a; border: 1px solid #23427a; border-radius: 999px; padding: 4px 12px;
-    }
-    .project h2 { margin: 0; font-size: 21px; font-weight: 700; color: var(--white); letter-spacing: -0.01em; }
-    .project p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
-    .result {
-      display: flex; align-items: center; gap: 10px; margin-top: 4px;
-      padding: 12px 14px; border-radius: 10px; background: #0f1623; border: 1px solid #1f2838;
-      font-size: 14px; color: var(--muted-2);
-    }
-    .result strong { font-size: 18px; color: var(--cyan); font-variant-numeric: tabular-nums; }
-    .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; }
-    .stack-mini { display: flex; flex-wrap: wrap; gap: 6px; }
-    .stack-mini span { font-size: 12px; color: var(--muted); border: 1px solid #263044; border-radius: 6px; padding: 3px 8px; }
-    .link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #9cc3ff; white-space: nowrap; }
-    .link svg { width: 15px; height: 15px; }
+    .project-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .project h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.05; }
+    .project p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+    .result { font-family: var(--mono); font-size: 13px; color: var(--text-2); padding: 12px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+    .result strong { color: var(--accent); font-weight: 700; }
+    .project-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 8px; }
+    .stack-mini { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .project .link-u { font-size: 14px; }
 
-    /* ---------- CTA ---------- */
-    .cta {
-      margin-bottom: 80px; padding: 48px; border-radius: 20px;
-      background: linear-gradient(135deg, #10203d 0%, #0f1726 60%);
-      border: 1px solid #23365a;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px;
+    .empty {
+      margin: 0 0 72px; padding: 40px; text-align: center;
+      font-family: var(--mono); font-size: 14px; color: var(--muted);
+      border: 1px dashed var(--line);
     }
-    .cta h2 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.02em; color: var(--white); }
-    .cta p { margin: 0; font-size: 17px; color: var(--muted-2); max-width: 520px; line-height: 1.55; }
-
-    /* ---------- Footer ---------- */
-    .footer { border-top: 1px solid var(--border-soft); }
-    .footer .container {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 20px; padding-block: 28px;
-    }
-    .footer-label { font-size: 13px; font-weight: 500; letter-spacing: 0.12em; color: var(--muted); }
-    .stack { display: flex; flex-wrap: wrap; gap: 10px; }
-    .stack span { border: 1px solid #263044; border-radius: 8px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #c9d1dc; }
 
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .project { animation: none; } }
-
     @media (max-width: 640px) {
-      .container { padding-inline: 20px; }
-      .nav { gap: 20px; font-size: 15px; }
-      .page-hero { padding-block: 48px 28px; }
-      .grid { grid-template-columns: 1fr; }
-      .cta { padding: 28px; }
+      .grid { grid-template-columns: 1fr; padding-bottom: 52px; }
+      .project-body { padding: 20px; }
+      .project h2 { font-size: 30px; }
     }
   </style>
   <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
-  <!-- ================= HEADER ================= -->
+  <!-- ================= CABEÇALHO ================= -->
   <header class="header">
     <div class="container">
-      <a href="index.html" class="logo" aria-label="KodexLab — início">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M11 6 V34 M30 6 L15 20 L30 34" fill="none" stroke="#2f7df6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M6 12 H11 M6 28 H11 M6 20 H11" stroke="#22b8f0" stroke-width="1.6"/>
-          <circle cx="6" cy="12" r="2.4" fill="#22b8f0"/>
-          <circle cx="6" cy="20" r="2.4" fill="#22b8f0"/>
-          <circle cx="6" cy="28" r="2.4" fill="#22b8f0"/>
-        </svg>
-        <span>KodexLab</span>
-      </a>
+      <a href="index.html" class="logo" aria-label="KodexLab — início">kodex<span class="us">_</span>lab<span class="cur" aria-hidden="true">▍</span></a>
 
       <nav class="nav" aria-label="Principal">
-        <a href="index.html">Início</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="contato.html">Contato</a>
+        <a href="index.html">/início</a>
+        <a href="projetos.html" aria-current="page">/projetos</a>
+        <a href="sobre.html">/sobre</a>
+        <a href="contato.html">/contato</a>
       </nav>
 
-      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
-        Iniciar Projeto
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">&gt; iniciar projeto</a>
     </div>
   </header>
 
@@ -209,192 +93,83 @@
 
     <!-- ================= TOPO ================= -->
     <section class="page-hero">
-      <a href="index.html" class="back">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Voltar para o início
-      </a>
-      <div class="badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#2f7df6"/></svg>
-        PORTFÓLIO
-      </div>
-      <h1>Nossos projetos</h1>
+      <a href="index.html" class="back">← cd ..</a>
+      <p class="comment">// portfólio</p>
+      <h1>Nossos <em>projetos.</em></h1>
       <p>Sites e soluções digitais feitos sob medida para negócios que querem vender mais, depender menos de redes sociais e ter controle total da própria presença online.</p>
     </section>
 
     <!-- ================= FILTROS ================= -->
     <div class="filters" role="group" aria-label="Filtrar projetos">
-      <button type="button" class="filter" data-filter="todos" aria-pressed="true">Todos</button>
-      <button type="button" class="filter" data-filter="institucional" aria-pressed="false">Sites institucionais</button>
-      <button type="button" class="filter" data-filter="loja" aria-pressed="false">Lojas virtuais</button>
-      <button type="button" class="filter" data-filter="landing" aria-pressed="false">Landing pages</button>
+      <button type="button" class="filter" data-filter="todos" aria-pressed="true">todos</button>
+      <button type="button" class="filter" data-filter="institucional" aria-pressed="false">sites institucionais</button>
+      <button type="button" class="filter" data-filter="loja" aria-pressed="false">lojas virtuais</button>
+      <button type="button" class="filter" data-filter="landing" aria-pressed="false">landing pages</button>
     </div>
 
     <!-- ================= PROJETOS =================
-         Para cada projeto:
-         1. Troque o texto entre [COLCHETES] pelos dados reais.
-         2. Troque o <div class="placeholder"> por: <img src="imagens/projeto-1.jpg" alt="Site do cliente X">
-         3. Ajuste data-category: institucional | loja | landing
-         4. Troque o href="#" do "Ver projeto" pelo link do site.
+         Para adicionar um projeto: copie o MODELO DE CARD (no fim desta seção),
+         cole ACIMA do comentário do modelo e preencha os dados.
+         data-category: institucional | loja | landing
+         O print vai na pasta imagens/.
     -->
     <section class="grid" id="projetos">
 
       <article class="project" data-category="loja">
-        <div class="shot"><div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span>mimadoscomamor.com.br</span></div>
-          <!-- Salve um print da home do site em imagens/mimados-com-amor.jpg -->
-          <img src="imagens/mimados-com-amor.jpg" alt="Página inicial da loja virtual Pet Shop Mimados com Amor"
-               onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Pet Shop Mimados com Amor</div>'">
-        </div></div>
+        <div class="shot">
+          <div class="shot-bar"><span>mimadoscomamor.com.br</span><span>loja virtual</span></div>
+          <img src="imagens/mimados-com-amor.jpg" alt="Página inicial da loja virtual Pet Shop Mimados com Amor" loading="lazy">
+        </div>
         <div class="project-body">
-          <span class="tag">Loja virtual</span>
+          <span class="tag-mono">loja virtual · pet shop · Curitiba</span>
           <h2>Pet Shop Mimados com Amor</h2>
           <p>Loja virtual de pet shop em Curitiba, com catálogo de produtos para cães, gatos e outros pets, separado por categoria, além de promoções e retirada na loja.</p>
           <div class="result"><strong>24h</strong> loja aberta online, com banho e tosa e consultas agendados pelo WhatsApp</div>
           <div class="project-footer">
-            <div class="stack-mini"><span>Shopify</span><span>E-commerce</span></div>
-            <a href="https://mimadoscomamor.com.br/" class="link" target="_blank" rel="noopener">Ver projeto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="stack-mini">shopify / e-commerce</span>
+            <a href="https://mimadoscomamor.com.br/" class="link-u" target="_blank" rel="noopener">ver projeto ↗</a>
           </div>
         </div>
       </article>
 
-      <!-- ===== MODELOS DE CARD (ocultos) =====
-           Para adicionar um novo projeto: copie UM dos cards abaixo,
-           cole ACIMA desta linha (fora do comentário) e preencha os dados.
-
-
-
+      <!-- ===== MODELO DE CARD (oculto) =====
       <article class="project" data-category="institucional">
-        <div class="shot"><div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span>[site-do-cliente.com.br]</span></div>
-          <div class="placeholder">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            Print do site
-          </div>
-        </div></div>
+        <div class="shot">
+          <div class="shot-bar"><span>[site-do-cliente.com.br]</span><span>[categoria]</span></div>
+          <img src="imagens/[nome-do-arquivo].jpg" alt="[Descrição do print]" loading="lazy">
+        </div>
         <div class="project-body">
-          <span class="tag">Site institucional</span>
+          <span class="tag-mono">[categoria · ramo · cidade]</span>
           <h2>[Nome do cliente]</h2>
-          <p>[Descreva em 1–2 linhas o negócio do cliente e o que o site resolveu.]</p>
-          <div class="result"><strong>[+00%]</strong> [resultado obtido]</div>
+          <p>[Descreva em 1 ou 2 linhas o negócio do cliente e o que o site resolveu.]</p>
+          <div class="result"><strong>[destaque]</strong> [resultado ou diferencial]</div>
           <div class="project-footer">
-            <div class="stack-mini"><span>Next.js</span><span>Tailwind</span></div>
-            <a href="#" class="link" target="_blank" rel="noopener">Ver projeto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="stack-mini">[next.js / tailwind]</span>
+            <a href="[https://site-do-cliente.com.br]" class="link-u" target="_blank" rel="noopener">ver projeto ↗</a>
           </div>
         </div>
       </article>
-
-      
-
-      <article class="project" data-category="landing">
-        <div class="shot"><div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span>[site-do-cliente.com.br]</span></div>
-          <div class="placeholder">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            Print do site
-          </div>
-        </div></div>
-        <div class="project-body">
-          <span class="tag">Landing page</span>
-          <h2>[Nome do cliente]</h2>
-          <p>[Descreva em 1–2 linhas o negócio do cliente e o que o site resolveu.]</p>
-          <div class="result"><strong>[+00%]</strong> [resultado obtido]</div>
-          <div class="project-footer">
-            <div class="stack-mini"><span>Next.js</span><span>Vercel</span></div>
-            <a href="#" class="link" target="_blank" rel="noopener">Ver projeto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project" data-category="institucional">
-        <div class="shot"><div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span>[site-do-cliente.com.br]</span></div>
-          <div class="placeholder">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            Print do site
-          </div>
-        </div></div>
-        <div class="project-body">
-          <span class="tag">Site institucional</span>
-          <h2>[Nome do cliente]</h2>
-          <p>[Descreva em 1–2 linhas o negócio do cliente e o que o site resolveu.]</p>
-          <div class="result"><strong>[+00%]</strong> [resultado obtido]</div>
-          <div class="project-footer">
-            <div class="stack-mini"><span>Next.js</span><span>TypeScript</span></div>
-            <a href="#" class="link" target="_blank" rel="noopener">Ver projeto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project" data-category="loja">
-        <div class="shot"><div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span>[site-do-cliente.com.br]</span></div>
-          <div class="placeholder">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            Print do site
-          </div>
-        </div></div>
-        <div class="project-body">
-          <span class="tag">Loja virtual</span>
-          <h2>[Nome do cliente]</h2>
-          <p>[Descreva em 1–2 linhas o negócio do cliente e o que o site resolveu.]</p>
-          <div class="result"><strong>[+00%]</strong> [resultado obtido]</div>
-          <div class="project-footer">
-            <div class="stack-mini"><span>React</span><span>Tailwind</span></div>
-            <a href="#" class="link" target="_blank" rel="noopener">Ver projeto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project" data-category="landing">
-        <div class="shot"><div class="browser">
-          <div class="browser-bar"><i></i><i></i><i></i><span>[site-do-cliente.com.br]</span></div>
-          <div class="placeholder">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            Print do site
-          </div>
-        </div></div>
-        <div class="project-body">
-          <span class="tag">Landing page</span>
-          <h2>[Nome do cliente]</h2>
-          <p>[Descreva em 1–2 linhas o negócio do cliente e o que o site resolveu.]</p>
-          <div class="result"><strong>[+00%]</strong> [resultado obtido]</div>
-          <div class="project-footer">
-            <div class="stack-mini"><span>Next.js</span><span>Vercel</span></div>
-            <a href="#" class="link" target="_blank" rel="noopener">Ver projeto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </div>
-      </article>
-      ===== FIM DOS MODELOS ===== -->
+      ===== FIM DO MODELO ===== -->
 
     </section>
 
-    <p id="empty" class="empty" hidden>Novos projetos desta categoria em breve.</p>
+    <p id="empty" class="empty" hidden>// novos projetos desta categoria em breve</p>
 
-    <!-- ================= CTA ================= -->
+    <!-- ================= CHAMADA FINAL ================= -->
     <section class="cta">
       <div>
-        <h2>Quer um projeto assim para o seu negócio?</h2>
+        <h2>Quer um projeto assim para o <em>seu negócio?</em></h2>
         <p>Conte sua ideia para o nosso time e receba uma proposta sob medida.</p>
       </div>
-      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
-        Converse com o time
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">&gt; converse com o time</a>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- ================= RODAPÉ ================= -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-label">TECNOLOGIAS DE ALTA PERFORMANCE</div>
-      <div class="stack">
-        <span>Next.js</span>
-        <span>React</span>
-        <span>Tailwind</span>
-        <span>Vercel</span>
-        <span>Node.js</span>
-        <span>TypeScript</span>
-      </div>
+      <span>© 2026 kodex_lab · <a href="https://www.instagram.com/kodexlab_/" target="_blank" rel="noopener noreferrer">@kodexlab_</a></span>
+      <span>stack: next.js / react / tailwind / typescript / node.js / vercel</span>
     </div>
   </footer>
 
@@ -403,6 +178,7 @@
     (function () {
       const buttons = document.querySelectorAll('.filter');
       const projects = document.querySelectorAll('.project');
+      const empty = document.getElementById('empty');
 
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -413,7 +189,7 @@
             p.hidden = !show;
             if (show) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; }
           });
-          document.getElementById('empty').hidden = [...projects].some((p) => !p.hidden);
+          empty.hidden = [...projects].some((p) => !p.hidden);
         });
       });
     })();
