@@ -55,6 +55,16 @@
     .stack-mini { font-family: var(--mono); font-size: 12px; color: var(--muted); }
     .project .link-u { font-size: 14px; }
 
+    /* Selo "disponível" para os modelos de site prontos */
+    .status { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-weight: 700; }
+    .status::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 3px rgba(198, 243, 107, .18);
+      animation: glow 2s ease-in-out infinite;
+    }
+    @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { .status::before { animation: none; } }
+
     .empty {
       margin: 0 0 72px; padding: 40px; text-align: center;
       font-family: var(--mono); font-size: 14px; color: var(--muted);
@@ -128,6 +138,76 @@
           <div class="project-footer">
             <span class="stack-mini">shopify / e-commerce</span>
             <a href="https://mimadoscomamor.com.br/" class="link-u" target="_blank" rel="noopener">ver projeto ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== MODELOS DISPONÍVEIS =====
+           Sites prontos que podem ser personalizados para um novo cliente. -->
+      <article class="project" data-category="institucional">
+        <div class="shot">
+          <div class="shot-bar"><span>modelo / advocacia</span><span class="status">disponível</span></div>
+          <img src="imagens/Advocacia.jpg" alt="Página inicial do modelo de site para escritório de advocacia criminal" loading="lazy">
+        </div>
+        <div class="project-body">
+          <span class="tag-mono">site institucional · advocacia criminal</span>
+          <h2>Advocacia Criminal</h2>
+          <p>Site para escritório de advocacia criminal, com plantão 24 horas em destaque, áreas de atuação, equipe, artigos e versões em português, inglês e espanhol.</p>
+          <div class="result"><strong>disponível</strong> pronto para receber o nome, as cores e os contatos do seu escritório</div>
+          <div class="project-footer">
+            <span class="stack-mini">modelo pronto / responsivo</span>
+            <a href="https://joaopereira2001.github.io/AdvocaciaSite/" class="link-u" target="_blank" rel="noopener">ver modelo ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-category="institucional">
+        <div class="shot">
+          <div class="shot-bar"><span>modelo / centro automotivo</span><span class="status">disponível</span></div>
+          <img src="imagens/CentroAutomotivo.jpg" alt="Página inicial do modelo de site para centro automotivo" loading="lazy">
+        </div>
+        <div class="project-body">
+          <span class="tag-mono">site institucional · oficina mecânica</span>
+          <h2>Centro Automotivo</h2>
+          <p>Site para oficina e centro automotivo, com serviços e preços, horário de funcionamento, localização e orçamento direto pelo WhatsApp.</p>
+          <div class="result"><strong>disponível</strong> pronto para receber o nome, as cores e os contatos da sua oficina</div>
+          <div class="project-footer">
+            <span class="stack-mini">modelo pronto / responsivo</span>
+            <a href="https://joaopereira2001.github.io/CentroAutomotivoSite/" class="link-u" target="_blank" rel="noopener">ver modelo ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-category="institucional">
+        <div class="shot">
+          <div class="shot-bar"><span>modelo / contabilidade</span><span class="status">disponível</span></div>
+          <img src="imagens/Contabilidade.jpg" alt="Página inicial do modelo de site para escritório de contabilidade" loading="lazy">
+        </div>
+        <div class="project-body">
+          <span class="tag-mono">site institucional · contabilidade</span>
+          <h2>Contabilidade</h2>
+          <p>Site para escritório contábil, com agenda de obrigações do mês, planos e preços publicados, troca de contador e atendimento pelo WhatsApp.</p>
+          <div class="result"><strong>disponível</strong> pronto para receber o nome, as cores e os contatos do seu escritório</div>
+          <div class="project-footer">
+            <span class="stack-mini">modelo pronto / responsivo</span>
+            <a href="https://joaopereira2001.github.io/ContabilidadeSite/" class="link-u" target="_blank" rel="noopener">ver modelo ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-category="institucional">
+        <div class="shot">
+          <div class="shot-bar"><span>modelo / odontologia</span><span class="status">disponível</span></div>
+          <img src="imagens/Odontologia.jpg" alt="Página inicial do modelo de site para clínica odontológica" loading="lazy">
+        </div>
+        <div class="project-body">
+          <span class="tag-mono">site institucional · clínica odontológica</span>
+          <h2>Odontologia</h2>
+          <p>Site para clínica odontológica, com primeira consulta explicada, tratamentos, apresentação da dentista, dúvidas frequentes e agendamento de avaliação.</p>
+          <div class="result"><strong>disponível</strong> pronto para receber o nome, as cores e os contatos da sua clínica</div>
+          <div class="project-footer">
+            <span class="stack-mini">modelo pronto / responsivo</span>
+            <a href="https://joaopereira2001.github.io/OdontologiaSite/" class="link-u" target="_blank" rel="noopener">ver modelo ↗</a>
           </div>
         </div>
       </article>
