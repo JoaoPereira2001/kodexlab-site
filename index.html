@@ -77,6 +77,29 @@
     .feature-info p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
     .all-projects { margin-top: 28px; display: inline-block; }
 
+    /* ---------- Como funciona ---------- */
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--line); }
+    .step { padding: 28px 28px 8px 0; display: flex; flex-direction: column; gap: 12px; }
+    .step h3 { margin: 0; font-size: 22px; font-weight: 500; }
+    .step p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+    .step strong { color: var(--text); font-weight: 500; }
+
+    /* ---------- Perguntas frequentes ---------- */
+    .faq { border-top: 1px solid var(--line); max-width: 880px; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 22px 0;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+      font-size: 20px; font-weight: 500; transition: color .2s;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-family: var(--mono); color: var(--accent); font-size: 18px; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq summary:hover { color: var(--accent); }
+    .faq summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+    .faq details p { margin: 0; padding: 0 0 24px; font-size: 16px; line-height: 1.6; color: var(--text-2); max-width: 720px; }
+    .faq details p strong { color: var(--text); font-weight: 500; }
+
     @media (prefers-reduced-motion: reduce) {
       .tl { animation: none; opacity: 1; }
     }
@@ -87,6 +110,7 @@
       .terminal-body { min-height: 0; padding: 16px; }
       .feature { padding: 16px; gap: 22px; }
       .feature-info h3 { font-size: 32px; }
+      .faq summary { font-size: 18px; padding: 18px 0; }
     }
   </style>
   <link rel="stylesheet" href="mobile.css">
@@ -105,7 +129,7 @@
         <a href="contato.html">/contato</a>
       </nav>
 
-      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">&gt; iniciar projeto</a>
+      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio.%20Meu%20ramo%20%C3%A9%3A%20" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">&gt; iniciar projeto</a>
     </div>
   </header>
 
@@ -118,7 +142,7 @@
         <h1>Seu negócio merece um site <em>próprio.</em></h1>
         <p>A gente desenha e programa o seu site do zero. Sem template, sem depender de algoritmo e sem pagar comissão para ninguém.</p>
         <div class="actions">
-          <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">&gt; converse com o time</a>
+          <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio.%20Meu%20ramo%20%C3%A9%3A%20" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">&gt; pedir orçamento no whatsapp</a>
           <a href="projetos.html" class="link-u">ver nossos projetos ↗</a>
         </div>
       </div>
@@ -144,7 +168,7 @@
     <section class="section">
       <div class="section-head">
         <h2>Por que ter um site <em>seu</em></h2>
-        <span class="counter">01 / 03</span>
+        <span class="counter">01 / 05</span>
       </div>
       <div class="reasons">
         <article class="reason">
@@ -165,11 +189,41 @@
       </div>
     </section>
 
+    <!-- ================= COMO FUNCIONA ================= -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Como <em>funciona</em></h2>
+        <span class="counter">02 / 05</span>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="tag-mono">[01]</span>
+          <h3>Você conta do negócio</h3>
+          <p>Chama a gente no WhatsApp e fala o que você vende e para quem.</p>
+        </li>
+        <li class="step">
+          <span class="tag-mono">[02]</span>
+          <h3>Proposta com preço e prazo</h3>
+          <p>Sites a partir de <strong>R$ 250</strong>, pagamento único e <strong>sem mensalidade</strong>.</p>
+        </li>
+        <li class="step">
+          <span class="tag-mono">[03]</span>
+          <h3>Você aprova o layout</h3>
+          <p>Você vê e aprova o visual antes de a gente programar.</p>
+        </li>
+        <li class="step">
+          <span class="tag-mono">[04]</span>
+          <h3>Site no ar</h3>
+          <p>Em <strong>1 a 2 dias</strong>, com domínio incluso por 1 ano.</p>
+        </li>
+      </ol>
+    </section>
+
     <!-- ================= PROJETO RECENTE ================= -->
     <section class="section">
       <div class="section-head">
         <h2>Projeto recente</h2>
-        <span class="counter">02 / 03</span>
+        <span class="counter">03 / 05</span>
       </div>
       <a class="feature" href="https://mimadoscomamor.com.br/" target="_blank" rel="noopener">
         <div class="feature-shot">
@@ -185,13 +239,44 @@
       <a href="projetos.html" class="link-u all-projects">todos os projetos →</a>
     </section>
 
+    <!-- ================= PERGUNTAS FREQUENTES ================= -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Perguntas <em>frequentes</em></h2>
+        <span class="counter">04 / 05</span>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Quanto custa?</summary>
+          <p>A partir de <strong>R$ 250</strong>, em pagamento único. O valor já inclui o domínio do seu site por 1 ano.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo leva?</summary>
+          <p>De <strong>1 a 2 dias</strong> para o seu site estar no ar.</p>
+        </details>
+        <details>
+          <summary>Preciso ter um domínio?</summary>
+          <p>Não. O domínio já vem incluso nos R$ 250, com validade de 1 ano.</p>
+        </details>
+        <details>
+          <summary>Tem mensalidade?</summary>
+          <p>Não. Você paga uma vez e o site é seu. Depois de 1 ano, é só renovar o domínio.</p>
+        </details>
+        <details>
+          <summary>Posso usar um dos modelos prontos?</summary>
+          <p>Pode. Escolha um modelo na página de <a href="projetos.html" class="link-u">projetos</a> e a gente coloca o nome, as cores e os contatos do seu negócio.</p>
+        </details>
+      </div>
+    </section>
+
     <!-- ================= CHAMADA FINAL ================= -->
     <section class="cta">
       <div>
-        <span class="counter">03 / 03</span>
+        <span class="counter">05 / 05</span>
         <h2>Bora tirar seu negócio <em>do feed?</em></h2>
+        <p>A partir de R$ 250, sem mensalidade e no ar em 1 a 2 dias.</p>
       </div>
-      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20KodexLab%20e%20tenho%20interesse%20em%20criar%20um%20site%20profissional%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">&gt; chamar no whatsapp</a>
+      <a href="https://wa.me/5541996172269?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20KodexLab%20que%20o%20site%20sai%20a%20partir%20de%20R%24%20250%2C%20com%20dom%C3%ADnio%20incluso.%20Quero%20come%C3%A7ar%21%20Meu%20ramo%20%C3%A9%3A%20" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">&gt; chamar no whatsapp</a>
     </section>
   </main>
 
@@ -199,7 +284,7 @@
   <footer class="footer">
     <div class="container">
       <span>© 2026 kodex_lab · <a href="https://www.instagram.com/kodexlab_/" target="_blank" rel="noopener noreferrer">@kodexlab_</a></span>
-      <span>stack: next.js / react / tailwind / typescript / node.js / vercel</span>
+      <span>sites sob medida · Curitiba, PR</span>
     </div>
   </footer>
 
